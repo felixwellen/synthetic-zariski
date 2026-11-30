@@ -7,6 +7,7 @@
 
 - Paper is a jumble of results.  Can we tell a story?  Improve all section intros.
 - Handle remaining \rednote's
+* Fabian: add remark about vanishing of Ext
 
 ## Proofreading
 
@@ -25,5 +26,4 @@
 ## Typesetting
 
 - use align(ed), not eqnarray, for aligned equations?
-- why is there no \Box after displayed equations, e.g. proof of lem:ann-R_U-K^U in examples.tex?
 - get rid of latex warnings and bad boxes
