@@ -1,25 +1,25 @@
-
-\begin{lemma}
-  Let $\mathcal S$ be a class of types that is closed under finite limits, finite colimits and propositional truncation. Let $F$ be a finite set and let $R : S \to F \times F$. Then the equivalence relation $\sim$ induced by $R$ is $\mathcal S$-valued. 
+\begin{lemma}\label{InducedEquivalenceRelationIsInClass}
+  Let $\mathcal S$ be a class of types that is closed under finite limits, finite colimits, $\Sigma$ and propositional truncation. Let $F$ be a finite set and let $R : S \to F \times F$. Then the equivalence relation $\sim$ induced by $R$ is an $\mathcal S$-valued proposition.
 \end{lemma}
 
 \begin{proof}
+  Assume that $F = Fin_n$ for some $n:\N$. 
   Note that $a\sim b$ if and only if there exist some $k:\N$ and 
   sequences $s_i:S,a_i:F$ with $0\leq i \leq k$ such that 
-  $a_0 = a,a_n = b$, and 
+  $a_0 = a,a_k = b$, and 
   $$
   \bigcap_{0\leq i \leq k} (R(s_i) = (a_i,a_{i+1})\vee R(s_i)=(a_{i+1},a_i)).
   $$  
-  Note that if such a sequence exists, 
-  there also exists one with $k$ smaller then the size of $F$, which we denote $n$:
   As equality in $F$ is decidable, we can take any such a sequence and throw out elements untill the $a_i$ are distinct, and there are at $n$ such $a_i$. 
+  Thus if such a sequence exists, 
+  there also exists one with $k\leq n$.
 
   Thus $a\sim b$ iff and only if 
   $$
   \| \Sigma_{0\leq k < n} \Sigma_{(s_i)_{0\leq i \leq k} : S^k}
   \bigcap_{0\leq i \leq k} (R(s_i) = (a_i,a_{i+1})\vee R(s_i)=(a_{i+1},a_i))\|
   $$
-  which is in $\mathcal S$ by assumption. 
+  As quliaty is decidable, and $S$ is closed under disjunction, intersection and $\Sigma$, we conclude that $ a \sim b$ is in $\mathcal S$.
 \end{proof}
 
 \begin{remark}
@@ -27,12 +27,14 @@
 \end{remark}
 
 \begin{corollary}
-  If $F$ is a finite set and $\sim$ a closed congruence relation of a finitary algebraic theory, there is a sequence of decidable congruence relations $\sim_n$ such that $a\sim b \leftrightarrow \forall_{n:\N} a\sim_n b$. 
+  Let $\mathbb T$ be a finite algebraic theory, $F$ a finite set that is a model of this theory and $\sim$ a closed congruence relation on $F$. Then there there is a sequence of decidable congruence relations $\sim_n$ such that $a\sim b \leftrightarrow \forall_{n:\N} a\sim_n b$. 
 \end{corollary}
 \begin{proof}
   By \parencite[Thm 3.11.]{synthetic-stone-duality}, there is some $\alpha : \N \to F \to F \to 2$ be such that $a \sim b \leftrightarrow \forall_{n:\N} \alpha_n(a,b) = 0$. 
 
-  Let $\sim_n$ be the congruence relation induced by $\forall_{k<n} \alpha_k(a,b) = 0$.   
+  Now for each equality in the theory $\mathbb T$ involving $v$ variables, consider the corresponding map $F^v \to F \times F$.
+  By \Cref{InducedEquivalenceRelationIsInClass}, the equivalence relation induced by these maps is decidable. 
+
 \end{proof}
 
 
