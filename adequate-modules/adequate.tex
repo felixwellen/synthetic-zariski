@@ -26,7 +26,7 @@ are not closed under tensor.
 
 Before defining finitely adequate modules~(\Cref{def:fin-adeq}), we shall first consider some more general notions.
 In fact, the finitely adequate modules inherit several good properties from the broader class of adequate modules~(\Cref{def:adequate}), including tangentiality and weak quasi-coherence.
-Using these properties, we prove that finitely copresented modules are projective among the adequate modules.
+Using these properties, we prove that finitely copresented modules lifts maps along surjections between adequate modules.
 
 We begin by recounting the notion of quasi-coherence, introduced by Ingo Blechschmidt~\cite{ingo-thesis}.
 Recall that for an $R$-module $M$ and a finitely presented $R$-algebra $A$, there is an evaluation map:
@@ -69,8 +69,10 @@ To see that all finitely presented $R$-modules are quasi-coherent, we show:
       M^{\Spec A} \ar{r}{f_\ast} & N^{\Spec A} \ar{r}{p_\ast} & C^{\Spec A}
     \end{tikzcd}
   \end{center}
-  By the universal property of the cokernel, $\ev$ is an isomorphism if and only if $p_\ast$ is an epimorphism.
-  Thus, it suffices to show that $p_\ast$ is an epimorphism.
+  By the universal property of the cokernel,
+  % $\ev$ is an isomorphism if and only if $p_\ast$ is a surjection.
+  % Thus,
+  it suffices to show that $p_\ast$ is a surjection.
 
   Let $K \defeq \Im(f)$ and $i : K \hookrightarrow N$ be the canonical inclusion.
   Now, $K$ is weakly quasi-coherent by \Cref{rem:wqc-abelian}.
@@ -80,7 +82,7 @@ To see that all finitely presented $R$-modules are quasi-coherent, we show:
       K^{\Spec A} \ar[hook]{r}{i_\ast} & N^{\Spec A} \ar{r}{p_\ast} & C^{\Spec A} \ar{r}{\partial} & \mathrm{H}^1(\Spec A, K)
     \end{tikzcd}
   \end{center}
-  The map $p_\ast$ is an epimorphism, since $\mathrm{H}^1(\Spec A, K) = 0$ by \cite[Theorem 7.3.6]{draft}.
+  The map $p_\ast$ is surjective, since $\mathrm{H}^1(\Spec A, K) = 0$ by \cite[Theorem 7.3.6]{draft}.
 \end{proof}
 
 \begin{remark}\label{rem:fp-is-qc}
@@ -142,7 +144,7 @@ These properties follow from the fact that adequate modules form the
 kernel closure of quasi-coherent modules.
 \end{proof}
 
-We end this section by providing a class of projective adequate modules.
+% We end this section by providing a class of projective adequate modules.
 An $R$-module $L$ is called \notion{finitely copresented} if it is merely the kernel of a linear map $f : R^m \rightarrow R^n$.
 The finitely copresented modules played an important role in \cite{diffgeo-article}, as the tangent spaces of schemes are always finitely copresented~\cite[Lemma 2.2.8]{diffgeo-article}.
 Finitely copresented modules have also been studied externally
@@ -158,7 +160,7 @@ where they go under the name of linearly adequate modules.
       L \ar{r}{v} & B
     \end{tikzcd}
   \end{center}
-  merely has a linear solution when $A$ and $B$ are tangential and $M \defeq \Ker e$ is weakly quasi-coherent.
+  merely has a linear solution when $A$ and $B$ are tangential, $M \defeq \Ker e$ is weakly quasi-coherent, and $e$ is surjective.
 \end{lemma}
 
 \begin{proof}
@@ -173,10 +175,6 @@ where they go under the name of linearly adequate modules.
   Since the constant family has a zero section, $\fib_e \circ v$ merely has a section,
   as required.
 \end{proof}
-
-\begin{remark}\label{rem:fcp-is-proj}
-  Since adequate modules are tangential and weakly quasi-coherent, finitely copresented modules are projective in the category of adequate modules.
-\end{remark}
 
 \subsection{Finitely Adequate Modules Form an Abelian Category}
 \label{ss:finad-abelian}
@@ -220,19 +218,37 @@ In fact, all three objects are isomorphic by the first isomorphism theorem, as w
 By exactness, we get that the induced map $\check{H}(f,g) \to H(f,g)$ is an isomorphism if and only if the map $\Ker(g\circ f) \to \Ker(p_f \circ i_g)$ is an epimorphism, and dually that $H(f,g) \to \hat{H}(f,g)$ is an isomorphism if and only if the map $\Cok(p_f \circ i_g) \to \Cok(g \circ f)$ is a monomorphism.
 A diagram chase is sufficient to verify that the maps on the kernels and cokernels are respectively epic and monic.
 
-Let $\mcal{A}$ be an additive subcategory of $\mcal{B}$.
+Let $\mcal{A}$ be a full additive subcategory of $\mcal{B}$.
 (In our application, $\mcal{B} = \modcat{R}$ and $\mcal{A}$ is the category of finite free $R$-modules.)
-An object $M$ is called \notion{$\mcal{A}$-presented} if it is merely a cokernel of a morphism in $\mcal{A}$, and \notion{$\mcal{A}$-copresented} if it is merely a kernel of a morphism in $\mcal{A}$.
+An object $M$ is called \notion{$\mcal{A}$-presented} if it is merely a cokernel of a morphism in $\mcal{A}$, and we denote the full subcategory of such objects by $\pres{\mcal{A}}$.
+Dually, $M$ is \notion{$\mcal{A}$-copresented} if it is merely a kernel of a morphism in $\mcal{A}$, and we denote the full subcategory of such objects by $\copres{\mcal{A}}$.
 More generally, we say that an object $M$ of $\mcal{B}$ is \notion{$\mcal{A}$-Adelman} if it is merely the homology of a pair of composable morphisms in $\mcal{A}$.
 Here, all limits, colimits, and homologies are computed in $\mcal{B}$.
 We denote by $\Ad{\mcal{A}}$ the full subcategory of $\mcal{B}$ spanned by the $\mcal{A}$-Adelman objects.
 It is readily seen to be additive.
 
+Let $\mcal{A} \subseteq \mcal{B}$ be a subcategory. We say that $\mcal{A}$ satisfies the \notion{lifting condition} if every lifting problem of the form
+\begin{center}
+  \begin{tikzcd}
+    & A_2 \ar[two heads]{d}{e} \\
+    A_1 \ar{r} \ar[dashed]{ru}{h} & M
+  \end{tikzcd}
+\end{center}
+where $A_1$ and $A_2$ are objects of $\mcal{A}$, $M$ is $\mcal{A}$-presented, and $e : A_2 \twoheadrightarrow M$ is an epimorphism in $\mcal{B}$; merely admits a solution $h$.
+Dually, we say that $\mcal{A}$ satisfies the \notion{extension condition} if every extension problem of the form
+\begin{center}
+  \begin{tikzcd}
+    M \ar{r} \ar[hook]{d}{m} & A_2 \\
+    A_1 \ar[dashed]{ru}{h}
+  \end{tikzcd}
+\end{center}
+where $A_1$ and $A_2$ are objects of $\mcal{A}$, $M$ is $\mcal{A}$-copresented, and $m : M \to A_1$ is a monomorphism in $\mcal{B}$; merely admits a solution $h$.
+
 \begin{lemma}\label{lem:adel-desc}
-  Let $\mcal{B}$ be an abelian category and let $\mcal{A}$ be an additive subcategory of $\mcal{B}$.
+  Let $\mcal{B}$ be an abelian category and let $\mcal{A}$ be a full additive subcategory of $\mcal{B}$.
   \begin{itemize}[noitemsep]
-    \item If the objects of $\mcal{A}$ are injective in $\Ad{\mcal{A}}$, then $M$ is $\mcal{A}$-Adelman if and only if $M$ is merely the cokernel of a morphism between $\mcal{A}$-copresented objects.
-  \item If the objects of $\mcal{A}$ are projective in $\Ad{\mcal{A}}$, then $M$ is $\mcal{A}$-Adelman if and only if $M$ is merely the kernel of a morphism between $\mcal{A}$-presented objects.
+    \item If $\mcal{A}$ satisfies the extension condition, then $M$ is $\mcal{A}$-Adelman if and only if $M$ is merely the cokernel of a morphism between $\mcal{A}$-copresented objects.
+  \item If $\mcal{A}$ satisfies the lifting condition, then $M$ is $\mcal{A}$-Adelman if and only if $M$ is merely the kernel of a morphism between $\mcal{A}$-presented objects.
 %  Then, $M$ is $\mcal{A}$-Adelman if and only if $M$ is merely the kernel of a morphism between $\mcal{A}$-presented objects.
   \end{itemize}
 \end{lemma}
@@ -242,24 +258,25 @@ It is readily seen to be additive.
 
   Assume first that $M$ is the kernel of $f : P \to Q$ with $P$ and $Q$ $\mcal{A}$-presented.
   Choose $\mcal{A}$-presentations of $P$ and $Q$ as displayed below.
-  Since the objects of $\mcal{A}$ are projective, the map $f$ lifts to these presentations:
+  Since $\mcal{A}$ satisfies the lifting condition, the map $f$ lifts to $f_1$:
   \begin{center}
     \begin{tikzcd}
-      A_2 \ar{r}{f_2} \ar[swap]{d}{p_1} & B_2 \ar{d}{q_1} \\
+      A_2 \ar[swap]{d}{p_1} & B_2 \ar{d}{q_1} \\
       A_1 \ar{r}{f_1} \ar[two heads,swap]{d}{p_0} & B_1 \ar[two heads]{d}{q_0} \\
       P \ar{r}{f} & Q \rlap{.}
     \end{tikzcd}
   \end{center}
-  The kernel $M$ now fits into the following commutative diagram:
+  As $q_0 \circ f_1 \circ p_1 = 0$, we have that $\Im (f_1 \circ p_1) \subseteq \Im (q_1)$.
+  Thus, the kernel $M$ fits into the following commutative diagram:
   \begin{center}
     \begin{tikzcd}[cramped]
       A_2 \oplus B_2 \ar{rr}{p_1 \oplus \id} & & A_1 \oplus B_2 \ar[two heads]{rd}{[p_0,0]} \ar{rr}{[f_1,q_1]} & & B_1 \ar[two heads]{rd}{q_0} \\
       & & M \ar[hook]{r} & P \ar{rr}{f} & & Q \rlap{.}
     \end{tikzcd}
   \end{center}
-  Since the diagram displays $P$ as the cokernel of $p_1 \oplus \id$ and
-  $Q$ as the cokernel of the composite $[f_1 \circ p_1, q_1]$,
-  it follows that $M$ is $\mcal{A}$-Adelman.
+  which displays $P$ as the cokernel of $p_1 \oplus \id$ and
+  $Q$ as the cokernel of the composite map $[f_1 \circ p_1, q_1]$.
+  It follows that $M$ is $\mcal{A}$-Adelman.
   % Let $L$ be the kernel of the map $[f_1, -q] : A_{p_1} \oplus A_{q_2} \to A_{q_1}$, which is $\mcal{A}$-copresented.
   % It is clear that the induced kernel map $L \twoheadrightarrow M$ is surjective, since the right hand square below
   % \begin{center}
@@ -317,39 +334,42 @@ We will need the following lemma regarding kernels of maps in a commutative squa
 \end{proof}
 
 \begin{proposition}\label{prp:cofp-closed-kernel}
-  Let $\mcal{B}$ be an abelian category and let $\mcal{A}$ be an additive subcategory of $\mcal{B}$.
+  Let $\mcal{B}$ be an abelian category and let $\mcal{A}$ be a full additive subcategory of $\mcal{B}$.
   \begin{itemize}[noitemsep]
-  \item If the objects of $\mcal{A}$ are injective in $\Ad{\mcal{A}}$, then $\mcal{A}$-copresented objects are closed under kernels, and any projective object in $\Ad{\mcal{A}}$ is $\mcal{A}$-copresented. 
-  \item  If the objects of $\mcal{A}$ are projective in $\Ad{\mcal{A}}$, then $\mcal{A}$-presented objects are closed under cokernels, and any injective object in $\Ad{\mcal{A}}$ is $\mcal{A}$-presented. 
+  \item If $\mcal{A}$ satisfies the extension condition, then $\copres{\mcal{A}}$ is closed under kernels, and any projective object in $\Ad{\mcal{A}}$ is $\mcal{A}$-copresented.
+  \item  If $\mcal{A}$ satisfies the lifting condition, then $\pres{\mcal{A}}$ is closed under cokernels, and any injective object in $\Ad{\mcal{A}}$ is $\mcal{A}$-presented.
   \end{itemize}
 \end{proposition}
 
 \begin{proof}
   We just prove the first point; the second follows by a dual argument.
 
-  Let $f : M \to N$ be a morphism between $\mcal{A}$-copresented objects, and let $K$ be the kernel of $f$ taken in $\mcal{B}$.
-  We want to prove that $K$ is $\mcal{A}$-copresented,
-  so we can assume that $M$ and $N$ are kernels of given maps $p : P_1 \to P_2$ and $q : Q_1 \to Q_2$
+  Let $f : K \to L$ be a morphism between $\mcal{A}$-copresented objects, and let $M$ be the kernel of $f$ taken in $\mcal{B}$.
+  We want to prove that $M$ is $\mcal{A}$-copresented,
+  so we can assume that $K$ and $L$ are kernels of given maps $a : A_1 \to A_2$ and $b : B_1 \to B_2$
   between objects in $\mcal{A}$.
-  Since $Q_1$ and $Q_2$ are injective in $\Ad{\mcal{A}}$, we can extend $f$ to $f_1 : P_1 \to Q_1$ and $f_2 : P_2 \to Q_2$ making the following diagram with exact rows commute:
+  Since $\mcal{A}$ satisfies the extension condition, we can extend $f$ to $f_1 : A_1 \to B_1$ making the following diagram with exact rows commute:
   \begin{center}
     \begin{tikzcd}
-      M \ar[hook]{r} \ar{d}{f} & P_1 \ar{d}{f_1} \ar{r}{p} & P_2 \ar{d}{f_2} \\
-      N \ar[hook]{r} & Q_1 \ar{r}{q} & Q_2 \rlap{.}
+      K \ar[hook]{r} \ar{d}{f} & A_1 \ar{d}{f_1} \ar{r}{\hat{a}} & \Im(a) \ar{d} \\
+      L \ar[hook]{r} & B_1 \ar{r}{\hat{b}} & \Im(b) \rlap{.}
     \end{tikzcd}
   \end{center}
-  By \Cref{lem:diff-ker-is-ker}, $K$ is the kernel of $(p, f_1) : P_1 \to P_2 \oplus Q_1$.
-  Thus, $K$ is $\mcal{A}$-copresented.
+  By \Cref{lem:diff-ker-is-ker}, $M$ is the kernel of $(\hat{a}, f_1) : A_1 \to \Im(a) \oplus B_1$.
+  As $\Ker(\hat{a}) = \Ker(a)$, we furthermore get that $M$ is the kernel of $(a, f_1) : A_1 \to A_2 \oplus B_1$.
+  Thus, $M$ is $\mcal{A}$-copresented.
 
   Now let $M$ be a projective object in $\Ad{\mcal{A}}$.  We will show that it is $\mcal{A}$-copresented.  Since $M$ is in $\Ad{\mcal{A}}$, we have an $\mcal{A}$-copresented module $L$ with a surjection $p: L \twoheadrightarrow M$. By projectivity, $M$ is a direct summand of $L$ with inclusion $i : M \hookrightarrow L$.
 Then, $M$ is the kernel of the idempotent map $\id_L - i \circ p:L\to L$, so it is $\mcal{A}$-copresented by the previous point.
 \end{proof}
 
 \begin{proposition}\label{prp:ad-ab}
-  Let $\mcal{B}$ be an abelian category and let $\mcal{A}$ be an additive subcategory of $\mcal{B}$ such that
-  all $\mcal{A}$-copresented objects are projective in $\Ad{\mcal{A}}$ and
-  all $\mcal{A}$-presented objects are injective in $\Ad{\mcal{A}}$.
-  Then $\Ad{\mcal{A}}$ is an abelian subcategory of $\mcal{B}$. %Moreover:
+  Let $\mcal{B}$ be an abelian category and let $\mcal{A}$ be a full additive subcategory of $\mcal{B}$.
+  \begin{itemize}[noitemsep]
+  \item If $\mcal{A}$ satisfies the extension condition and $\copres{\mcal{A}}$ satisfies the lifting condition, then $\Ad{\mcal{A}}$ is closed under cokernels, epimorphisms in $\Ad{\mcal{A}}$ are epic in $\mcal{B}$, and $\mcal{A}$-copresented objects are projective in $\Ad{\mcal{A}}$.
+  \item  If $\mcal{A}$ satisfies the lifting condition and $\pres{\mcal{A}}$ satisfies the extension condition, then $\Ad{\mcal{A}}$ is closed under kernels, monomorphisms in $\Ad{\mcal{A}}$ are monic in $\mcal{B}$, and $\mcal{A}$-presented objects are injective in $\Ad{\mcal{A}}$.
+  \end{itemize}
+  In particular, if $\copres{\mcal{A}}$ satisfies the lifting condition and $\pres{\mcal{A}}$ satisfies the extension condition, then $\Ad{\mcal{A}}$ is an abelian subcategory of $\mcal{B}$. %Moreover:
 %  \begin{itemize}[noitemsep]
 %    \item $\mcal{A}$-copresented objects are closed under kernels, and any projective object in $\Ad{\mcal{A}}$ is $\mcal{A}$-copresented.
 %    \item $\mcal{A}$-presented objects are closed under cokernels, and any injective object in $\Ad{\mcal{A}}$ is $\mcal{A}$-presented.
@@ -361,9 +381,11 @@ Then, $M$ is the kernel of the idempotent map $\id_L - i \circ p:L\to L$, so it 
 %Note that under these assumptions, all objects in $\mcal{A}$ are both projective and injective in $\Ad{\mcal{A}}$, since they are both $\mcal{A}$-presented and $\mcal{A}$-copresented.
 
 \begin{proof}
-  We will check that $\Ad{\mcal{A}}$ is closed under kernels. We get closure under cokernels by a dual argument, and together they imply that $\Ad{\mcal{A}}$ is an abelian subcategory of $\mcal{B}$.
-  
-  We use \Cref{lem:adel-desc} to characterize the $\mcal{A}$-Adelman objects as kernels of maps between $\mcal{A}$-presented modules, and then reason as in \Cref{prp:cofp-closed-kernel} with $P_1,P_2,Q_1,Q_2$ being $\mcal{A}$-presented instead of in $\mcal{A}$.
+  Like before, we will only prove the first point; the second is dual.
+  As $\mcal{A}$ satisfies the extension condition, we have that $\Ad{\mcal{A}}=\pres{(\copres{\mcal{A}})}$ by \Cref{lem:adel-desc}.
+  Since $\copres{\mcal{A}}$ satisfies the lifting condition, we have that $\Ad{\mcal{A}}$ is closed under cokernels by \Cref{prp:cofp-closed-kernel}.
+  It follows that any epimorphism in $\Ad{\mcal{A}}$ will have a trivial cokernel, so it is epic in $\mcal{B}$.
+  As the notion of epimorphisms in $\Ad{\mcal{A}}$ agrees with epimorphisms in $\mcal{B}$ and there merely exists an $\mcal{A}$-copresented cover of each $\mcal{A}$-Adelman object, the lifting condition is enough to say that $\mcal{A}$-copresented objects are projective.
 \end{proof}
 
 \begin{remark}\label{rem:adelman-as-image}
@@ -372,15 +394,15 @@ Then, $M$ is the kernel of the idempotent map $\id_L - i \circ p:L\to L$, so it 
 \end{remark}
 
 We now want to apply the above proposition to $\mcal{B} \defeq \modcat{R}$ and $\mcal{A} \defeq \finfree$.
-The $\finfree$-presented and $\finfree$-copresented objects are precisely the finitely presented and finitely copresented modules, which by \Cref{lem:adel-desc} yields $\Ad{\finfree} = \finadeq$.
-Since finitely copresented modules are projective in $\adeq$ (\Cref{rem:fcp-is-proj}), they are clearly projective in $\finadeq$ as well.
-Therefore, to apply \Cref{prp:ad-ab}, it only remains to prove that finitely presented modules are injective in $\finadeq$.
+In this case we have that $\pres{(\finfree)} = \fpmod$ and $\copres{(\finfree)} = \fcpmod$, which by \Cref{lem:adel-desc} yields $\Ad{\finfree} = \finadeq$.
+It is clear that $\finfree$ satisfies the lifting condition as finite free modules are projective in $\modcat{R}$.
+The category $\fcpmod$ satisfies the lifting condition as well by \Cref{lem:lin-adeq-lift}.
+Therefore, to apply \Cref{prp:ad-ab}, it only remains to prove that both $\finfree$ and $\fpmod$ satisfy the extension condition.
 
-This injectivity result will follow from duality.
+These extension conditions will follow from duality arguments.
 Given an $R$-module $M$, the \notion{dual} of $M$ is $M^\ast \defeq \Hom_R(M,R)$.
 There is a canonical evaluation map $\ev_M : M \to M^{\ast\ast}$, and
 $M$ is \notion{reflexive} if this map is an equivalence.
-
 We first recall that duality is an anti-equivalence between finitely copresented and finitely presented modules.
 
 % In order to achieve this, we first show that finitely adequate modules are reflexive, before characterizing the projective and injective objects in this category.
@@ -390,15 +412,24 @@ We first recall that duality is an anti-equivalence between finitely copresented
 % Given an $R$-module $M$, we let $M^\ast \defeq \Hom_R(M,R)$ be the \notion{dual} of $M$.
 
 \begin{theorem}[{{\cite[Lemma 2.3.9, Corollary 2.3.10]{diffgeo-article}}}]\label{thm:lin-adeq-dual}
-  Dualization restricts to an anti-equivalence $(\argmhole)^\ast : \fcpmod \rightarrow \fpmod$,
-  with both equivalences $M \to M^{\ast\ast}$ being given by the evaluation maps.
-  In particular, both finitely presented and finitely copresented modules are reflexive.
+  Finitely presented and finitely copresented modules are reflexive,
+  i.e., the map $\ev_M : M \to M^{\ast\ast}$ is an equivalence for $M$ finitely presented or finitely copresented.
+  In particular, dualization restricts to an anti-equivalence $(\argmhole)^\ast : \fcpmod \rightarrow \fpmod$, with $(\argmhole)^\ast : \fpmod \rightarrow \fcpmod$ as quasi-inverse.
+  % Dualization restricts to an anti-equivalence $(\argmhole)^\ast : \fcpmod \rightarrow \fpmod$,
+  % with both equivalences $M \to M^{\ast\ast}$ being given by the evaluation maps.
+  % In particular, both finitely presented and finitely copresented modules are reflexive.
   \earlyqed
 \end{theorem}
 
-As stated, the theorem above is not strong enough to establish that finitely presented modules are injective among all finitely adequate ones.
-By extending this duality result to all finitely adequate modules, we will obtain the desired injectivity result.
-In order to do this, we will need to make use of the $\Ext$ groups developed
+From this theorem, we can see that $\finfree$ also satisfies the extension condition.
+Extending a map $L \rightarrow R^m$ along an injection $L \hookrightarrow R^n$ is the same as lifting a map $(R^m)^\ast \rightarrow L^\ast$ along an epimorphism $(R^n)^\ast \twoheadrightarrow L^\ast$ in $\fpmod$.
+Such epimorphisms are surjective as $\fpmod$ is closed under cokernels by \Cref{prp:cofp-closed-kernel}.
+Thus, any such map can be lifted as the finite free $R$-modules are projective.
+Moreover, we see that taking dual modules is exact as a functor $(\argmhole)^\ast : \fcpmod \to \modcat{R}$.
+However, this duality result is not strong enough to establish that $\fpmod$ satisfies the extension condition.
+For this to be the case, we need to extend this duality to all finitely adequate modules.
+
+For this purpose, we will need to make use of the $\Ext$ groups as developed
 in homotopy type theory in~\cite{ext-groups-in-hott} and~\cite{formalising-yoneda-ext}.
 Since in general there are not enough injective or projective $R$-modules,
 these groups are defined in a resolution-free way as Yoneda $\Ext$ groups,
@@ -406,8 +437,6 @@ with $\Ext_R^n(M, N)$ consisting of certain equivalence classes of exact
 sequences starting with $N$ and ending with $M$.
 They behave as expected, and in particular have long-exact sequences associated
 to short-exact sequences in each variable.
-
-We first need the following lemma.
 
 \begin{lemma}\label{lem:ext^2-fp-R}
   Let $P$ be finitely presented.
@@ -428,7 +457,7 @@ We first need the following lemma.
       \Hom_R(R^n,R) \ar[two heads]{r} & \Hom_R(\Im(f),R) \ar{r} & \Ext^1_R(P,R) \ar{r} & \Ext^1_R(R^n, R) \rlap{.}
     \end{tikzcd}
   \end{center}
-  Here, the map $\Hom_R(R^n,R) \to \Hom_R(\Im(f),R)$ is epic by \cite[Lemma 2.3.8]{diffgeo-article}, and $\Ext^1_R(R^n,R) = 0$ as $R^n$ is projective, so $\Ext^1_R(P,R) = 0$.
+  Here, the map $\Hom_R(R^n,R) \to \Hom_R(\Im(f),R)$ is surjective by \cite[Lemma 2.3.8]{diffgeo-article}, and $\Ext^1_R(R^n,R) = 0$ as $R^n$ is projective, so $\Ext^1_R(P,R) = 0$.
 
   Furthermore, since $R^n$ is projective, we have that $\Ext^2_R(P,R) = \Ext^1_R(\Im (f), R)$ by dimension shift.
   The long exact sequence associated to $\Ker(f) \hookrightarrow R^m \twoheadrightarrow \Im (f)$ yields the exact sequence
@@ -437,15 +466,14 @@ We first need the following lemma.
       \Hom_R(R^m, R) \ar[two heads]{r} & \Hom_R(\Ker(f), R) \ar{r} & \Ext^1_R(\Im (f), R) \ar{r} & \Ext^1_R(R^m, R) \rlap{.}
     \end{tikzcd}
   \end{center}
-  The map $\Hom_R(R^m, R) \to \Hom_R(\Ker(f),R)$ is the dual of a monomorphism between
-  finitely copresented modules, so \Cref{thm:lin-adeq-dual} implies that it is epic \rednote{Is this obvious? I feel it requires some exactness from dualisation}.
-  \rednote{Dualisation on finitely copresented modules is an equivalence, so it is exact.}
+  The map $\Hom_R(R^m, R) \to \Hom_R(\Ker(f),R)$ is the dual of an injection between
+  finitely copresented modules, so it is surjective.
   Moreover, $\Ext^1_R(R^m, R) = 0$ as $R^m$ is projective, hence $\Ext^2_R(P,R) = \Ext^1_R(\Im (f), R) = 0$.
 \end{proof}
 
 \begin{lemma}\label{lem:dual-exact-fp-inc}
   Suppose that there is an exact sequence $0 \to M \overset{i}{\hookrightarrow} P \xrightarrow{f} Q$ where $P$ and $Q$ are finitely presented.
-  Then the induced map $i^\ast : \Hom_R(P,R) \to \Hom_R(M,R)$ is epic.
+  Then the dual map $i^\ast : P^\ast \to M^\ast$ is surjective.
   % Let $M$ be the kernel of a map $f : P \to Q$ between finitely presented $R$-modules.
   % Then the induced map $\Hom_R(P,R) \to \Hom_R(M,R)$ is epic.
 \end{lemma}
@@ -460,7 +488,7 @@ We first need the following lemma.
   so it suffices to show that $\Ext^1(\Im (f), R)$ vanishes.
   By dimension shift, $\Ext^1(\Im (f), R) = \Ext^2(\Cok (f), R)$,
   as $\Ext^i_R(Q,R) = 0$ for $i = 1, 2$ by \Cref{lem:ext^2-fp-R}.
-  But since finite free modules are projective we can apply \Cref{prp:cofp-closed-kernel} to get that finitely presented modules are closed under kernels, so that $\Cok(f)$ is finitely presented.
+  But since $\finfree$ satisfies the lifting condition, we can apply \Cref{prp:cofp-closed-kernel} to get that $\fpmod$ is closed under cokernels, so that $\Cok(f)$ is finitely presented.
   Thus $\Ext^2(\Cok (f), R) = 0$, again by \Cref{lem:ext^2-fp-R}.
   %
   %But $\Ext^2(\Cok (f), R) = 0$, since $\Cok(f)$ is finitely presented, again using \Cref{lem:ext^2-fp-R}.
@@ -480,12 +508,16 @@ In particular, the inclusion map $i : M \to \Cok (f)$ exhibits $M$ as the kernel
 Fixing this notation, we will now show that finitely adequate modules interact well with dualization.
 
 \begin{proposition}\label{prp:dual-fin-ad}
-  Let $M$ be finitely adequate. Then $M^\ast$ is finitely adequate.
+  Let $f : R^l \to R^m$ and $g : R^m \to R^n$ such that $M = H(f,g)$.
+  Then $M^\ast = H(g^\ast, f^\ast)$.
+  In particular, if $M$ is finitely adequate, then $M^\ast$ is as well.
+  % Let $M$ be a finitely adequate module which is merely given by $H(f,g)$. Then $M^\ast$ is finitely adequate such that $M^\ast = H(g^\ast, f^\ast)$.
 \end{proposition}
 
 \begin{proof}
-  Dualization is exact on finitely presented and finitely copresented modules by \Cref{thm:lin-adeq-dual}. \rednote{Is that immediate? I don't see it. In both cases we just use left exactness and that the dual of $0 \to M \to R^m \to R^n$ is exact, which is 2.3.9 from diffgeo}
-  Thus, we have that $\Cok (f)^\ast = \Ker (f^\ast)$ and $\Ker (g)^\ast = \Cok (g^\ast)$.
+  % Dualization is exact on finitely presented and finitely copresented modules by \Cref{thm:lin-adeq-dual}.
+  % \rednote{Is that immediate? I don't see it. In both cases we just use left exactness and that the dual of $0 \to M \to R^m \to R^n$ is exact, which is 2.3.9 from diffgeo}
+  By left-exactness of $(\argmhole)^\ast$ and \cite[Lemma 2.3.9]{diffgeo-article} we have that $\Cok (f)^\ast = \Ker (f^\ast)$ and $\Ker (g)^\ast = \Cok (g^\ast)$.
   Applying dualization to the entire diagram above yields:
   \begin{center}
   \begin{tikzcd}[cramped, column sep = 0.7em]
@@ -493,7 +525,7 @@ Fixing this notation, we will now show that finitely adequate modules interact w
     \Cok (f^\ast \circ g^\ast) & & \Cok (g^\ast) \ar{ll} & & M^\ast \ar[hook]{ll}[swap]{p^\ast} & & \Ker (f^\ast) \ar{ll}[swap]{i^\ast} \ar[hook]{llu}[swap]{p_f^\ast} & & \Ker (f^\ast \circ g^\ast) \ar{ll} \ar[hook]{lu}
   \end{tikzcd}
   \end{center}
-  The map $i^\ast : \Ker(f^\ast) \to M^\ast$ is epic by \Cref{lem:dual-exact-fp-inc}, while $p^\ast : M^\ast \hookrightarrow \Cok(g^\ast)$ is monic by left-exactness of dualization.
+  The map $i^\ast : \Ker(f^\ast) \to M^\ast$ is surjective by \Cref{lem:dual-exact-fp-inc}, while $p^\ast : M^\ast \hookrightarrow \Cok(g^\ast)$ is injective by left-exactness of dualization.
   Thus, $M^\ast = H(g^\ast, f^\ast)$, showing that $M^\ast$ is finitely adequate.
   %
   % By \Cref{lem:adel-desc}, $M$ is merely the homology of a sequence $f : R^l \to R^m$ and $g : R^m \to R^n$. Let $L \defeq \Ker (g)$ and $P \defeq \Cok (f)$. Then the natural map $L \to P$ factors into a surjection $p : L \twoheadrightarrow M$ and an injection $i : M \hookrightarrow P$.
@@ -531,15 +563,34 @@ Combining the above propositions, we get the following result:
   Taking duals $(\argmhole)^{\ast} : \finadeq \rightarrow \finadeq$ is an anti-equivalence of categories. \earlyqed
 \end{corollary}
 
-With the improved duality result, we can now dualize \Cref{rem:fcp-is-proj} in the subcategory of finitely adequate modules.
+With the improved duality result, we can now dualize the lifting condition for $\fcpmod$.
+
+\begin{lemma}\label{lem:inj-to-surj}
+  Let $i : M \to N$ be an injective map between finitely adequate modules. Then $i^\ast$ is surjective.
+\end{lemma}
+
+\begin{proof}
+  By \Cref{cor:dual-equiv}, we know that $i^\ast$ is an epimorphism in $\finadeq$.
+  It is sufficient to show that such epimorphisms are surjective.
+  The claim follows as $\finadeq$ is closed under cokernels by \Cref{prp:ad-ab} as $\finfree$ satisfies the extension condition and $\fcpmod$ satisfies the lifting condition.
+\end{proof}
 
 \begin{proposition}\label{prp:fp-is-inj}
-  Finitely presented modules are injective in $\finadeq$.
+  $\fpmod$ satisfies the extension condition.
 \end{proposition}
 
 \begin{proof}
-  By \Cref{cor:dual-equiv} it is sufficient to prove that finitely copresented modules are projective in $\finadeq$.
-  This follows immediately from \Cref{rem:fcp-is-proj}.
+  Suppose we have an extension problem
+  \begin{center}
+    \begin{tikzcd}
+      M \ar[hook]{d}{m} \ar{r} & Q \\
+      P
+    \end{tikzcd}
+  \end{center}
+  where $M$ is finitely adequate, $P$ and $Q$ are finitely presented, and $m$ is an injective map.
+  By \Cref{cor:dual-equiv}, it is sufficient to show that the dual lifting problem admits a solution.
+  The map $m^\ast$ is surjective by \Cref{lem:inj-to-surj}.
+  Thus, it is sufficient to prove that $\fcpmod$ satisfies the lifting condition, which follows immediately from \Cref{lem:lin-adeq-lift}.
 \end{proof}
 
 We can now conclude this section by applying \Cref{prp:ad-ab} with $\mcal{B} \defeq \modcat{R}$ and $\mcal{A} \defeq \finfree$.
@@ -553,7 +604,7 @@ We can now conclude this section by applying \Cref{prp:ad-ab} with $\mcal{B} \de
 \end{theorem}
 
 \begin{proof}
-  This is a direct consequence of \Cref{prp:ad-ab}, \Cref{rem:fcp-is-proj}, and \Cref{prp:fp-is-inj}, together with \Cref{prp:cofp-closed-kernel}.
+  This is a direct consequence of \Cref{prp:ad-ab}, \Cref{lem:lin-adeq-lift}, and \Cref{prp:fp-is-inj}, together with \Cref{prp:cofp-closed-kernel}.
 \end{proof}
 
 \begin{remark}\label{rem:free-abelian}
