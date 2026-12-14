@@ -26,7 +26,7 @@ are not closed under tensor.
 
 Before defining finitely adequate modules~(\Cref{def:fin-adeq}), we shall first consider some more general notions.
 In fact, the finitely adequate modules inherit several good properties from the broader class of adequate modules~(\Cref{def:adequate}), including tangentiality and weak quasi-coherence.
-Using these properties, we prove that finitely copresented modules lifts maps along surjections between adequate modules.
+Using these properties, we prove that maps from finitely copresented modules lift through surjections between adequate modules.
 
 We begin by recounting the notion of quasi-coherence, introduced by Ingo Blechschmidt~\cite{ingo-thesis}.
 Recall that for an $R$-module $M$ and a finitely presented $R$-algebra $A$, there is an evaluation map:
@@ -63,6 +63,7 @@ To see that all finitely presented $R$-modules are quasi-coherent, we show:
   Our goal is to show that for any finitely presented $R$-algebra $A$, the map $\ev : C \otimes A \to C^{\Spec A}$ is an equivalence.
   The map $\ev$ is induced by the universal property of $C \otimes A$ as a cokernel.
   This is summarized by the following commutative diagram with exact rows:
+  \rednote{How do we know that the bottom row is exact at the center position?}
   \begin{center}
     \begin{tikzcd}
       M \otimes A \ar{r}{f \otimes A} \ar{d}{\simeq} & N \otimes A \ar{d}{\simeq} \ar[two heads]{r}{p \otimes A} & C \otimes A \ar[dashed]{d}{\ev} \\
@@ -176,6 +177,10 @@ where they go under the name of linearly adequate modules.
   as required.
 \end{proof}
 
+\begin{remark}\label{rem:fcp-lift-adequate}
+  Since adequate modules are tangential and weakly quasi-coherent, and weakly quasi-coherent modules are closed under kernels, maps from finitely copresented modules lift through surjections between adequate modules.
+\end{remark}
+
 \subsection{Finitely Adequate Modules Form an Abelian Category}
 \label{ss:finad-abelian}
 
@@ -227,22 +232,22 @@ Here, all limits, colimits, and homologies are computed in $\mcal{B}$.
 We denote by $\Ad{\mcal{A}}$ the full subcategory of $\mcal{B}$ spanned by the $\mcal{A}$-Adelman objects.
 It is readily seen to be additive.
 
-Let $\mcal{A} \subseteq \mcal{B}$ be a subcategory. We say that $\mcal{A}$ satisfies the \notion{lifting condition} if every lifting problem of the form
+We say that $\mcal{A}$ satisfies the \notion{lifting condition} if every lifting problem of the form
 \begin{center}
   \begin{tikzcd}
     & A_2 \ar[two heads]{d}{e} \\
     A_1 \ar{r} \ar[dashed]{ru}{h} & M
   \end{tikzcd}
 \end{center}
-where $A_1$ and $A_2$ are objects of $\mcal{A}$, $M$ is $\mcal{A}$-presented, and $e : A_2 \twoheadrightarrow M$ is an epimorphism in $\mcal{B}$; merely admits a solution $h$.
+where $A_1$ and $A_2$ are objects of $\mcal{A}$, $M$ is $\mcal{A}$-presented, and $e : A_2 \twoheadrightarrow M$ is an epimorphism in $\mcal{B}$, merely admits a solution $h$.
 Dually, we say that $\mcal{A}$ satisfies the \notion{extension condition} if every extension problem of the form
 \begin{center}
   \begin{tikzcd}
-    M \ar{r} \ar[hook]{d}{m} & A_2 \\
-    A_1 \ar[dashed]{ru}{h}
+    M \ar{r} \ar[hook,swap]{d}{m} & A_2 \\
+    A_1 \ar[dashed,swap]{ru}{h}
   \end{tikzcd}
 \end{center}
-where $A_1$ and $A_2$ are objects of $\mcal{A}$, $M$ is $\mcal{A}$-copresented, and $m : M \to A_1$ is a monomorphism in $\mcal{B}$; merely admits a solution $h$.
+where $A_1$ and $A_2$ are objects of $\mcal{A}$, $M$ is $\mcal{A}$-copresented, and $m : M \to A_1$ is a monomorphism in $\mcal{B}$, merely admits a solution $h$.
 
 \begin{lemma}\label{lem:adel-desc}
   Let $\mcal{B}$ be an abelian category and let $\mcal{A}$ be a full additive subcategory of $\mcal{B}$.
@@ -355,11 +360,16 @@ We will need the following lemma regarding kernels of maps in a commutative squa
       L \ar[hook]{r} & B_1 \ar{r}{\hat{b}} & \Im(b) \rlap{.}
     \end{tikzcd}
   \end{center}
+  \rednote{I think it would help to replace the images by the cokernels of the inclusions,
+  or to at least mention that they are cokernels, since otherwise it's not clear why there
+  is an induced map between the images.}
   By \Cref{lem:diff-ker-is-ker}, $M$ is the kernel of $(\hat{a}, f_1) : A_1 \to \Im(a) \oplus B_1$.
   As $\Ker(\hat{a}) = \Ker(a)$, we furthermore get that $M$ is the kernel of $(a, f_1) : A_1 \to A_2 \oplus B_1$.
   Thus, $M$ is $\mcal{A}$-copresented.
 
   Now let $M$ be a projective object in $\Ad{\mcal{A}}$.  We will show that it is $\mcal{A}$-copresented.  Since $M$ is in $\Ad{\mcal{A}}$, we have an $\mcal{A}$-copresented module $L$ with a surjection $p: L \twoheadrightarrow M$. By projectivity, $M$ is a direct summand of $L$ with inclusion $i : M \hookrightarrow L$.
+  \rednote{``surjection'' should be ``epimorphism in $\mcal{B}$''.
+  We then need to mention that epimorphisms in $\mcal{B}$ are also epimorphisms in any subcategory.}
 Then, $M$ is the kernel of the idempotent map $\id_L - i \circ p:L\to L$, so it is $\mcal{A}$-copresented by the previous point.
 \end{proof}
 
@@ -386,6 +396,7 @@ Then, $M$ is the kernel of the idempotent map $\id_L - i \circ p:L\to L$, so it 
   Since $\copres{\mcal{A}}$ satisfies the lifting condition, we have that $\Ad{\mcal{A}}$ is closed under cokernels by \Cref{prp:cofp-closed-kernel}.
   It follows that any epimorphism in $\Ad{\mcal{A}}$ will have a trivial cokernel, so it is epic in $\mcal{B}$.
   As the notion of epimorphisms in $\Ad{\mcal{A}}$ agrees with epimorphisms in $\mcal{B}$ and there merely exists an $\mcal{A}$-copresented cover of each $\mcal{A}$-Adelman object, the lifting condition is enough to say that $\mcal{A}$-copresented objects are projective.
+  \rednote{Why do we need to mention ``and there merely exists an $\mcal{A}$-copresented cover of each $\mcal{A}$-Adelman object''?  I guess that shows that there are \emph{enough} projectives, but that isn't part of our claim.}
 \end{proof}
 
 \begin{remark}\label{rem:adelman-as-image}
