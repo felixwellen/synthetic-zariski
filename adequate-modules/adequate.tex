@@ -360,18 +360,19 @@ We will need the following lemma regarding kernels of maps in a commutative squa
   We want to prove that $M$ is $\mcal{A}$-copresented,
   so we can assume that $K$ and $L$ are kernels of given maps $a : A_1 \to A_2$ and $b : B_1 \to B_2$
   between objects in $\mcal{A}$.
-  Since $\mcal{A}$ satisfies the extension condition, we can extend $f$ to $f_1 : A_1 \to B_1$ making the following diagram with exact rows commute:
+  Since $\mcal{A}$ satisfies the extension condition, we can extend $f$ to $f_1 : A_1 \to B_1$.
+  Moreover, since the image of $a$ is also the cokernel of the inclusion $K \to A_1$,
+  and similarly for the image of $b$, we get an induced map on the images
+  making the following diagram commute:
   \begin{center}
     \begin{tikzcd}
-      K \ar[hook]{r} \ar{d}{f} & A_1 \ar{d}{f_1} \ar{r}{\hat{a}} & \Im(a) \ar{d} \\
-      L \ar[hook]{r} & B_1 \ar{r}{\hat{b}} & \Im(b) \rlap{.}
+      K \ar[hook]{r} \ar{d}{f} & A_1 \ar{d}{f_1} \ar[two heads]{r}{\hat{a}} & \Im(a) \ar{d} \ar[hook]{r} & A_2 \\
+      L \ar[hook]{r} & B_1 \ar[two heads]{r}{\hat{b}} & \Im(b) \ar[hook]{r} & B_2 \rlap{.}
     \end{tikzcd}
   \end{center}
-  \rednote{I think it would help to replace the images by the cokernels of the inclusions,
-  or to at least mention that they are cokernels, since otherwise it's not clear why there
-  is an induced map between the images.}
   By \Cref{lem:diff-ker-is-ker}, $M$ is the kernel of $(\hat{a}, f_1) : A_1 \to \Im(a) \oplus B_1$.
-  As $\Ker(\hat{a}) = \Ker(a)$, we furthermore get that $M$ is the kernel of $(a, f_1) : A_1 \to A_2 \oplus B_1$.
+  By composing with the monomorphism $\Im(a) \to A_2$,
+  we get that $M$ is the kernel of $(a, f_1) : A_1 \to A_2 \oplus B_1$.
   Thus, $M$ is $\mcal{A}$-copresented.
 
   Now let $M$ be a projective object in $\Ad{\mcal{A}}$.  We will show that it is $\mcal{A}$-copresented.  Since $M$ is in $\Ad{\mcal{A}}$, we have an $\mcal{A}$-copresented module $L$ with an epimorphism $p: L \twoheadrightarrow M$ in $\mcal{B}$. By projectivity, $M$ is a direct summand of $L$ with inclusion $i : M \hookrightarrow L$.
