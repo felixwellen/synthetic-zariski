@@ -404,10 +404,13 @@ Then, $M$ is the kernel of the idempotent map $\id_L - i \circ p:L\to L$, so it 
   Thus, an object $M$ is $\mcal{A}$-Adelman if and only if it is merely the image of a morphism $L \to P$, where $L$ is $\mcal{A}$-copresented and $P$ is $\mcal{A}$-presented.
 \end{remark}
 
-We now want to apply the above proposition to $\mcal{B} \defeq \modcat{R}$ and $\mcal{A} \defeq \finfree$.
-In this case we have that $\pres{(\finfree)} = \fpmod$ and $\copres{(\finfree)} = \fcpmod$, which by \Cref{lem:adel-desc} yields $\Ad{\finfree} = \finadeq$.
-It is clear that $\finfree$ satisfies the lifting condition as finite free modules are projective in $\modcat{R}$.
-The category $\fcpmod$ satisfies the lifting condition as well by \Cref{lem:lin-adeq-lift}.
+We now want to apply the results above to $\mcal{B} \defeq \modcat{R}$ and $\mcal{A} \defeq \finfree$.
+In this case we have that $\pres{\mcal{A}} = \fpmod$ and $\copres{\mcal{A}} = \fcpmod$.
+It is clear that $\mcal{A}$ satisfies the lifting condition, as finite free modules are projective in $\modcat{R}$.
+Therefore we can apply the second part of \Cref{lem:adel-desc} to deduce that $\Ad{\mcal{A}} = \finadeq$.
+Since tangential modules and weakly quasi-coherent modules each form an abelian subcategory of $\modcat{R}$ (by \Cref{prp:op-closure-inf-lin-tangential} and \Cref{rem:wqc-abelian}),
+it follows that modules in $\pres{(\fcpmod)}$ have both properties.
+Thus we can apply \Cref{lem:lin-adeq-lift} to see that the subcategory $\fcpmod$ also satisfies the lifting condition.
 Therefore, to apply \Cref{prp:ad-ab}, it only remains to prove that both $\finfree$ and $\fpmod$ satisfy the extension condition.
 
 These extension conditions will follow from duality arguments.
@@ -432,14 +435,20 @@ We first recall that duality is an anti-equivalence between finitely copresented
   \earlyqed
 \end{theorem}
 
-From this theorem, we can see that $\finfree$ also satisfies the extension condition.
-Extending a map $L \rightarrow R^m$ along an injection $L \hookrightarrow R^n$ is the same as lifting a map $(R^m)^\ast \rightarrow L^\ast$ along an epimorphism $(R^n)^\ast \twoheadrightarrow L^\ast$ in $\fpmod$.
-Such epimorphisms are surjective as $\fpmod$ is closed under cokernels by \Cref{prp:cofp-closed-kernel}.
-Thus, any such map can be lifted as the finite free $R$-modules are projective.
+\begin{remark}\label{rem:ext-cond}
+From this theorem, we can see that $\finfree$ satisfies the extension condition.
+Indeed, let $L$ be a finitely copresented $R$-module and let $m : L \hookrightarrow R^n$
+be a monomorphism in $\modcat{R}$.
+Note that $m$ is also a monomorphism in $\fcpmod$.
+By duality, extending a map $L \rightarrow R^m$ along $m$ is equivalent to lifting
+the dual $(R^m)^\ast \rightarrow L^\ast$ through the epimorphism $m^*$ in $\fpmod$.
+Such epimorphisms are surjective, as $\fpmod$ is closed under cokernels by \Cref{prp:cofp-closed-kernel}.
+Thus the required lift exists, as the finite free $R$-modules are projective.
 Moreover, we see that taking dual modules is exact as a functor $(\argmhole)^\ast : \fcpmod \to \modcat{R}$.
-However, this duality result is not strong enough to establish that $\fpmod$ satisfies the extension condition.
-For this to be the case, we need to extend this duality to all finitely adequate modules.
+\end{remark}
 
+To establish that $\fpmod$ satisfies the extension condition,
+we need to extend this duality to all finitely adequate modules.
 For this purpose, we will need to make use of the $\Ext$ groups as developed
 in homotopy type theory in~\cite{ext-groups-in-hott} and~\cite{formalising-yoneda-ext}.
 Since in general there are not enough injective or projective $R$-modules,
@@ -478,7 +487,8 @@ to short-exact sequences in each variable.
     \end{tikzcd}
   \end{center}
   The map $\Hom_R(R^m, R) \to \Hom_R(\Ker(f),R)$ is the dual of an injection between
-  finitely copresented modules, so it is surjective.
+  finitely copresented modules, so it is surjective, by the argument given in
+  \Cref{rem:ext-cond}.
   Moreover, $\Ext^1_R(R^m, R) = 0$ as $R^m$ is projective, hence $\Ext^2_R(P,R) = \Ext^1_R(\Im (f), R) = 0$.
 \end{proof}
 
@@ -519,7 +529,7 @@ In particular, the inclusion map $i : M \to \Cok (f)$ exhibits $M$ as the kernel
 Fixing this notation, we will now show that finitely adequate modules interact well with dualization.
 
 \begin{proposition}\label{prp:dual-fin-ad}
-  Let $f : R^l \to R^m$ and $g : R^m \to R^n$ such that $M = H(f,g)$.
+  Let $f : R^l \to R^m$ and $g : R^m \to R^n$ be given such that $M = H(f,g)$.
   Then $M^\ast = H(g^\ast, f^\ast)$.
   In particular, if $M$ is finitely adequate, then $M^\ast$ is as well.
   % Let $M$ be a finitely adequate module which is merely given by $H(f,g)$. Then $M^\ast$ is finitely adequate such that $M^\ast = H(g^\ast, f^\ast)$.
@@ -533,7 +543,7 @@ Fixing this notation, we will now show that finitely adequate modules interact w
   \begin{center}
   \begin{tikzcd}[cramped, column sep = 0.7em]
     & (R^l)^\ast \ar[two heads]{ld} & & & (R^m)^\ast \ar{lll}[swap]{f^\ast} \ar[two heads]{lld}[swap]{i_g^\ast} & & & (R^n)^\ast \ar{lll}[swap]{g^\ast} \\
-    \Cok (f^\ast \circ g^\ast) & & \Cok (g^\ast) \ar{ll} & & M^\ast \ar[hook]{ll}[swap]{p^\ast} & & \Ker (f^\ast) \ar{ll}[swap]{i^\ast} \ar[hook]{llu}[swap]{p_f^\ast} & & \Ker (f^\ast \circ g^\ast) \ar{ll} \ar[hook]{lu}
+    \Cok (f^\ast \circ g^\ast) & & \Cok (g^\ast) \ar{ll} & & M^\ast \ar[hook']{ll}[swap]{p^\ast} & & \Ker (f^\ast) \ar{ll}[swap]{i^\ast} \ar[hook']{llu}[swap]{p_f^\ast} & & \Ker (f^\ast \circ g^\ast) \ar{ll} \ar[hook']{lu}
   \end{tikzcd}
   \end{center}
   The map $i^\ast : \Ker(f^\ast) \to M^\ast$ is surjective by \Cref{lem:dual-exact-fp-inc}, while $p^\ast : M^\ast \hookrightarrow \Cok(g^\ast)$ is injective by left-exactness of dualization.
