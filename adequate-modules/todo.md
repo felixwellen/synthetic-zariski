@@ -6,8 +6,7 @@
 ## Writing
 
 - Paper is a jumble of results.  Can we tell a story?  Improve all section intros.
-- Handle remaining \rednote's
-* Fabian: add remark about vanishing of Ext
+- Handle remaining \rednote's:  Fabian
 
 ## Proofreading
 
