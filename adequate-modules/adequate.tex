@@ -61,29 +61,18 @@ To see that all finitely presented $R$-modules are quasi-coherent, we show:
 \begin{proof}
   Let $M$ and $N$ be quasi-coherent $R$-modules, $f : M \to N$ a linear map, $C \defeq \Cok(f)$, and $p : N \twoheadrightarrow C$ the canonical projection.
   Our goal is to show that for any finitely presented $R$-algebra $A$, the map $\ev : C \otimes A \to C^{\Spec A}$ is an equivalence.
-  The map $\ev$ is induced by the universal property of $C \otimes A$ as a cokernel.
-  This is summarized by the following commutative diagram with exact rows:
-  \rednote{How do we know that the bottom row is exact at the center position?  Fabian will fix.}
+  Consider the following commutative diagram:
   \begin{center}
     \begin{tikzcd}
-      M \otimes A \ar{r}{f \otimes A} \ar{d}{\simeq} & N \otimes A \ar{d}{\simeq} \ar[two heads]{r}{p \otimes A} & C \otimes A \ar[dashed]{d}{\ev} \\
-      M^{\Spec A} \ar{r}{f_\ast} & N^{\Spec A} \ar{r}{p_\ast} & C^{\Spec A}
+      M \otimes A \ar{r}{f \otimes A} \ar{d}{\simeq} & N \otimes A \ar{d}{\simeq} \ar{r}{p \otimes A} & C \otimes A \ar[dashed]{d}{\ev} \ar{r} & 0\\
+      M^{\Spec A} \ar{r}{f_\ast} & N^{\Spec A} \ar{r}{p_\ast} & C^{\Spec A} \ar{r} & 0
     \end{tikzcd}
   \end{center}
-  By the universal property of the cokernel,
-  % $\ev$ is an isomorphism if and only if $p_\ast$ is a surjection.
-  % Thus,
-  it suffices to show that $p_\ast$ is a surjection.
-
-  Let $K \defeq \Im(f)$ and $i : K \hookrightarrow N$ be the canonical inclusion.
-  Now, $K$ is weakly quasi-coherent by \Cref{rem:wqc-abelian}.
-  Considering the modules $K$, $N$, and $C$ as constant families of modules over $\Spec A$, we get the following long exact sequence by taking cohomology:
-  \begin{center}
-    \begin{tikzcd}
-      K^{\Spec A} \ar[hook]{r}{i_\ast} & N^{\Spec A} \ar{r}{p_\ast} & C^{\Spec A} \ar{r}{\partial} & \mathrm{H}^1(\Spec A, K)
-    \end{tikzcd}
-  \end{center}
-  The map $p_\ast$ is surjective, since $\mathrm{H}^1(\Spec A, K) = 0$ by \cite[Theorem 7.3.6]{draft}.
+  The top row is clearly exact.
+  Hence for $\ev$ to be an isomorphism by the universality of cokernels, it remains to show that the bottow row is as well.
+  By \cite[Theorem 7.3.6]{draft}, the functor $(\argmhole)^{\Spec A}$ preserves short exact sequences of weakly quasi-coherent modules and is, in particular, right exact.
+  But any right exact functor between abelian categories will preserve cokernels.
+  Since $C$ is weakly quasi-coherent by \Cref{rem:wqc-abelian}, this yields the desired exactness of the lower row.
 \end{proof}
 
 \begin{remark}\label{rem:fp-is-qc}
@@ -251,10 +240,16 @@ where $A$ is an object of $\mcal{A}$, $M$ and $N$ are $\mcal{A}$-copresented, an
 
 Note that every epimorphism (monomorphism) in $\mcal{B}$ is an epimorphism (monomorphism)
 in any subcategory of $\mcal{B}$, but that a priori we don't know that the converse holds
-for the subcategories that we consider.
-It is for this reason that we do not describe the lifting condition as saying
-that the objects of $\mcal{A}$ are projective in $\pres{\mcal{A}}$, and dually
-for the extension condition.
+for the subcategories that we consider, even in the case where $\mcal{B}$ is $\modcat{R}$.
+We deliberately choose to consider the epimorphisms (monomorphisms) in $\mcal{B}$ in
+the lifting (extension) condition, as this weakens the condition from ordinary
+projectivity (injectivity) in the subcategory to a condition that we are able to
+verify in our examples.
+If a full subcategory is closed under cokernels (kernels) in $B$, then the
+converse does hold, and in such cases the condition is equivalent
+to projectivity (injectivity).
+However, we are only able to prove these closure properties after applying the
+abstract theory here.
 
 \begin{lemma}\label{lem:adel-desc}
   Let $\mcal{B}$ be an abelian category and let $\mcal{A}$ be a full additive subcategory of $\mcal{B}$.
@@ -496,6 +491,11 @@ to short-exact sequences in each variable.
   \Cref{rem:ext-cond}.
   Moreover, $\Ext^1_R(R^m, R) = 0$ as $R^m$ is projective, hence $\Ext^2_R(P,R) = \Ext^1_R(\Im (f), R) = 0$.
 \end{proof}
+
+\begin{remark}
+  It can also be shown, using \Cref{lem:lin-adeq-lift} as well as some more theory not developed here, that $\Ext^1_R(M,Q)=0$ for $M$ finitely adequate and $Q$ quasi-coherent.
+  However, this will not be used in this paper.
+\end{remark}
 
 \begin{lemma}\label{lem:dual-exact-fp-inc}
   Suppose that there is an exact sequence $0 \to M \overset{i}{\hookrightarrow} P \xrightarrow{f} Q$ where $P$ and $Q$ are finitely presented.
