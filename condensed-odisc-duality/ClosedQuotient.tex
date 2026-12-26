@@ -8,7 +8,7 @@
   sequences $s_i:S,a_i:F$ with $0\leq i \leq k$ such that 
   $a_0 = a,a_k = b$, and 
   $$
-  \bigcap_{0\leq i \leq k} (R(s_i) = (a_i,a_{i+1})\vee R(s_i)=(a_{i+1},a_i)).
+  \bigwedge_{0\leq i \leq k} \left(R(s_i) = (a_i,a_{i+1})\vee R(s_i)=(a_{i+1},a_i)\right).
   $$  
   As equality in $F$ is decidable, we can take any such a sequence and throw out elements untill the $a_i$ are distinct, and there are at $n$ such $a_i$. 
   Thus if such a sequence exists, 
@@ -17,20 +17,33 @@
   Thus $a\sim b$ iff and only if 
   $$
   \| \Sigma_{0\leq k < n} \Sigma_{(s_i)_{0\leq i \leq k} : S^k}
-  \bigcap_{0\leq i \leq k} (R(s_i) = (a_i,a_{i+1})\vee R(s_i)=(a_{i+1},a_i))\|
+  \bigwedge_{0\leq i \leq k} (R(s_i) = (a_i,a_{i+1})\vee R(s_i)=(a_{i+1},a_i))\|
   $$
-  As quliaty is decidable, and $S$ is closed under disjunction, intersection and $\Sigma$, we conclude that $ a \sim b$ is in $\mathcal S$.
+  As equality is decidable hence finite, and $S$ contained finite sets and is closed under disjunction, intersection, $\Sigma$ and propositional truncation, we conclude that $ a \sim b$ is in $\mathcal S$.
 \end{proof}
 
 \begin{remark}
-  The premises on the class $\mathcal S$ is satisfied by $\Stone, \ODisc$ and the class of finite types. 
+  The premises on the class $\mathcal S$ above is satisfied by $\Stone, \ODisc$ and the class of finite types. 
+\end{remark}
+
+\begin{remark}
+  Let $F$ be a finite set and $\sim$ a decidable equivalence relation on $F$. 
+  Then $\sim$ is induced by the map 
+  $F \times F \to F \times F$ given by 
+  $$(a,b) \mapsto \begin{cases}
+    (a,b) \text{ if } a \sim b 
+    \\
+    (a,a) \text{ otherwise}
+  \end{cases}$$
 \end{remark}
 
 \begin{corollary}
   Let $\mathbb T$ be a finite algebraic theory, $F$ a finite set that is a model of this theory and $\sim$ a closed congruence relation on $F$. Then there there is a sequence of decidable congruence relations $\sim_n$ such that $a\sim b \leftrightarrow \forall_{n:\N} a\sim_n b$. 
 \end{corollary}
+
 \begin{proof}
   By \parencite[Thm 3.11.]{synthetic-stone-duality}, there is some $\alpha : \N \to F \to F \to 2$ be such that $a \sim b \leftrightarrow \forall_{n:\N} \alpha_n(a,b) = 0$. 
+
 
   Now for each equality in the theory $\mathbb T$ involving $v$ variables, consider the corresponding map $F^v \to F \times F$.
   By \Cref{InducedEquivalenceRelationIsInClass}, the equivalence relation induced by these maps is decidable. 
