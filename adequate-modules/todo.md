@@ -12,10 +12,10 @@
 ## Proofreading
 
 - Fabian: Section 2
-- Thomas: Section 3
+- Thomas: Sections 3.3-3.5
 - Felix:  Section 4
 - Section 3.2:
-  - Proofread again now that homology reintroduced.
+  - Everyone: proofread again now that new lifting/extensions conditions used.
 
 ## Misc
 

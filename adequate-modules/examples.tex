@@ -65,6 +65,33 @@ and $N$ are tangential.
   By \Cref{ex:nil-inf-linear} and \Cref{cex:nil-not-tangential} we see that being tangential is a strictly stronger condition than being infinitesimally linear.
 \end{remark}
 
+On the tangent space $\tangent{M}{0}$, the pointwise and microlinear scalar multiplications coincide whenever $M$ is tangential.
+To show that this is not always the case for infinitesimally linear $R$-modules $M$, we will first consider a type with two non-equivalent $R$-module structures.
+Of these, one will be tangential.
+
+\begin{example}\label{ex:frobenius}
+  Assume that $R$ has characteristic $p > 0$ with $p$ prime.
+  The Frobenius endomorphism $r \mapsto r^p$ is thus a ring homomorphism $R \to R$.
+  We define the Frobenius $R$-module structure on $R$ with the usual addition and scalar multiplication given by $r \ast r' \defeq r^pr'$.
+  This gives a well-defined module structure on $R$, and it is infinitesimally linear.
+  It is not a tangential module, as $\Psi^{\textup{Frob}}_R(r)(\varepsilon) = \varepsilon^p r = 0$ is not an equivalence.
+\end{example}
+
+We will now construct a tangent vector on $R$ with the Frobenius structure for which the pointwise and microlinear scalar multiplications do not coincide.
+This provides us with a counterexample to the pointwise and microlinear module structures being the same.
+
+\begin{counterexample}\label{cex:frobenius-vec}
+  Let $\nu \defeq \Psi_R(1) : \D(1) \pto R$.
+  For all $r : R$ and $\varepsilon : \D(1)$, we compute $(r \boxdot \nu)(\varepsilon) = \nu(r\varepsilon)=r\varepsilon$ and $r \ast \nu(\varepsilon) = r^p\varepsilon$.
+  Assume for a contradiction that the scalar multiplications do indeed coincide, i.e., $r\varepsilon = r^p\varepsilon$.
+  We can rewrite this as $\nu(r)(\varepsilon) = \nu(r^p)(\varepsilon)$.
+  As this is true for all $\varepsilon : \D(1)$, we have $\nu(r) = \nu(r^p)$.
+  The map $\nu$ is an equivalence as $R$ is tangential.
+  Thus $r = r^p$ for all $r : R$.
+  Substituting $\varepsilon : \D(1)$ for $r$ in this formula yields $\varepsilon = \varepsilon^p = 0$ for all $\varepsilon : \D(1)$, and we have $\D(1) = 0$.
+  By duality, we get $\quot{R[x]}{\ideal{x^2}} = R$, which is a contradiction.
+\end{counterexample}
+
 So far, all modules we have considered are infinitesimally linear.
 However, not every module satisfies this condition; we present a counterexample below.
 
@@ -129,7 +156,7 @@ This shows that it is not equivalent to the double dual tensor product and canno
   \end{tikzcd}
   \]
   the two inner vertical maps $R \to R^\ast$ are the canonical identifications $r \mapsto (s \mapsto rs)$, then the two induced dashed maps are exactly the two adjoints of the pairing $p$ and must furthermore be isomorphisms themselves.
-  \rednote{This is similar to \Cref{lem:ann-dual-quotient} and perhaps could be factored out?}
+  \rednote{This is similar to \Cref{lem:ann-dual-quotient} and perhaps could be factored out?  Fabian.}
   Note that the rows are exact since dualizing is so on finitely adequate modules.
 
   Now suppose $\beta: N_\varepsilon \to R$ is bilinear.
@@ -570,7 +597,7 @@ In this subsection, we give examples of reflexive modules that are not finitely 
   is perfect.
 \end{lemma}
 
-For the proof, we present a constructive and adapted version of the one given in \cite[Satz 1]{Specker1950}.
+For the proof, we present an adapted version of the one given in \cite[Satz III]{Specker1950}.
 This is a folklore theorem due to Ernst Specker, and the proof in loc.\ cit.\ shows, in particular, that $\Z[x]$ is isomorphic to $\Hom_{\Z}(\Z^\N, \Z)$.
 While Specker's proof uses prime factorization in $\Z$, we replace this with a neat degree-counting argument using duality.
 
