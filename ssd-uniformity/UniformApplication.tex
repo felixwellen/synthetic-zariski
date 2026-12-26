@@ -1,6 +1,55 @@
+
+\subsubsection{Cauchy sequences}
+
+\begin{definition}
+  Recall from \parencite[Example 1.8]{synthetic-stone-duality} there is a Stone space $\Noo:\Stone$ defined as the spectrum of Boolean algebra of finite and cofinite subsets of $\N$. 
+%
+  For each $n:\N$ there is a point $\iota(n):\Noo$ checking whether $n$ is in the set, and there is a point $\infty:\Noo$ checking whether a set is cofinite. 
+\end{definition}
+\begin{lemma}
+The map $\iota: \N \to \Noo$ is dense.
+\end{lemma}
+\begin{proof}
+  Any inhabited decidable subset of $\Noo$ corresponds to an inhabited finite or cofinite subset of $\N$, which contain some natural number $n:\N$.
+\end{proof}
+
+
+
+\begin{lemma}
+  A map $x:\N \to X$ is relatively uniformly continuous relative to $\iota$ if and only if for every entourage $E$ of $X$ there is some $N:\N$ such that $(x_n,x_m)\in E$ for all $n,m\geq N$. 
+\end{lemma}
+\begin{proof}
+  Suppose $x$ is uniformly continuous relative to $\iota$, and let $E$ be an entourage of $X$.Let $F$ be an entourage of $\Noo$ such that $(\iota \times \iota)^{-1}(F)\subseteq (x\times x)^{-1}(E)$. Let $(U_i)_{i:I}$ be a finite decidable cover of $\Noo$ such that $\bigcup_{i:I} U_i\times U_i \subseteq F$. 
+  Note that as $U$ covers $\Noo$, there is some $U_i$ which contains $\infty$ and thus is cofinite, and hence contains a subset of the form $\N_{\geq N}$. 
+  Now if $n,m\geq N$, then $(x_n,x_m) \in E$ as desired. 
+
+  Conversely, suppose $x:\N \to X$ is such that for any entourage $E$ of $X$ we have an $N$ such that $n,m\geq N$ implies $(x_n,x_m) \in E$. Then consider $I=\N_{\leq N}$ and define $(U_i)_{i:I}$ a cover of $\Noo$ defined by $U_i = \{i\}$ for $i<N$ and $U_N = \N_{\geq N}$. 
+  Then $F = \bigcup_{i:I} U_i \times U_i$ is such that whenever $(n,m)\in (\iota \times \iota)^{-1}(F)$ we have either $n = m$ or $n,m\geq N$. In the first case we have $(x_n,x_m) \in \Delta\subseteq E$, and in the second case $(x_n,x_m) \in E$ by assumption. Thus $(\iota \times \iota)^{-1}(F)\subseteq (x\times x)^{-1}(E)$, and we conclude that $x$ is uniformly continuous relative to $\iota$. 
+\end{proof}
+
+Thus a uniformly continuous function relative to $\iota$ as above is the same thing as a Cauchy sequence. By \Cref{ExtensionCHaus} any compact Hausdorff space is thus Cauchy complete in this sense. 
+
 \begin{remark}
-  Recall from \parencite[Example 1.8]{synthetic-stone-duality} there is a Stone space $\Noo:\Stone$ such that $2^\Noo= \N_{(co)fin}$, the Boolean algebra of finite and cofinite subsets of $\N$. There is a dense embedding $\iota:\N \hookrightarrow \Noo$, and there is a point $\infty :\Noo$ such that any decidable containing $\infty$ is cofinite. Therefore any open cover of $\Noo$ contains at least one cofinite subset. 
-
-  For $X$ any type, note that a sequence $x:\N \to X$ is uniformly continuous relative to $\iota$ if and only if for any entourage $E$ of $X$ there is a cofinite subset $C: 2^\Noo$ such that whenever $n,m:C$ we have $(x_n,x_m)\in E$. As cofinite subsets are of the form $\N_{\geq N}$ for some $N:\N$, we can see that such sequences are exactly the Cauchy sequences. It follows from \Cref{Completeness} that any compact Hausdorff space is Cauchy complete.
-
+It is thus true that $\Noo$ is complete and has $\N$ as dense subset. I would like say something of the form "$\Noo$ is the completion of $\N$", but I'm not sure that statement can be made in a vacuum, after all, we use the topology on $\Noo$ in order to define what that would even mean. 
 \end{remark}
+
+\subsection{Defining functions on the unit interval.}
+\begin{lemma}
+  Entourages of $[0,1]$ are supersets of those of the form $\bigcup_{i:I} (l_i,u_i) \times (l_i , u_i)$ for $I$ finite and $l_i,u_i:[0,1]$. 
+\end{lemma}
+
+\begin{lemma}
+  The finite binary sequences form a dense subset of Cantor space. 
+\end{lemma}
+\begin{lemma}
+  The dyadic rationals form a dense subset of $[0,1]$.
+\end{lemma}
+\begin{lemma}
+  $\mathbb Q\cap [0,1]\subseteq [0,1]$ is dense. 
+\end{lemma}
+\begin{lemma}
+  A function $f:\mathbb Q \cap [0,1] \to X$ is uniformly continuous with respect to $\iota$ if and only if for any entourage $E$ of $X$ there is some $\delta : (0,1]$ such that $|x-y|<\delta\implies (f(x),f(y)) \in E$. 
+\end{lemma}
+\begin{corollary}
+  Whenever $f: \mathbb Q \cap [0,1] \to [0,1]$ is such that for any $\epsilon:(0,1]$ there is some $\delta : (0,1]$ such that $|x-y|<\delta \implies |f(x) - f(y)| <\epsilon$ then $f$ has an extension. 
+\end{corollary}
